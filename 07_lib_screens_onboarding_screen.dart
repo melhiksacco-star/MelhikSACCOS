@@ -33,13 +33,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final provider = context.watch<SaccoProvider>();
     final strings = AppStrings(provider.isAmharic);
 
-    final slides = [
+    final List<Map<String, dynamic>> slides = [
       {
         'icon': Icons.savings_rounded,
         'title': provider.isAmharic ? 'አስተማማኝ እና ትርፋማ ቁጠባ' : 'Safe & Profitable Savings',
         'desc': provider.isAmharic
             ? 'በመልሕቅ ገንዘብ ቁጠባና ብድር ኅብረት ሥራ ማኅበር ዛሬ ይቆጥቡ፣ የነገ እረፍትዎን ያረጋግጡ።'
-            : 'Save today with Melhik SACCO and secure your tomorrow's financial peace.',
+            : "Save today with Melhik SACCO and secure your tomorrow's financial peace.",
       },
       {
         'icon': Icons.pie_chart_rounded,
