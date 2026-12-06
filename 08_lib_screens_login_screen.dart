@@ -221,22 +221,34 @@ class _LoginScreenState extends State<LoginScreen> {
                     color: AppTheme.cardNavy,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Text(
-                    provider.isAmharic
-                        ? 'የሙከራ መግቢያ፡
-• አስተዳዳሪ (Admin): 911000000 | PIN: 0000
-• አባል (Member): 911123456 | PIN: 1234'
-                        : 'Demo Credentials:
-• Admin: 911000000 | PIN: 0000
-• Member: 911123456 | PIN: 1234',
-                    style: const TextStyle(fontSize: 12, color: AppTheme.textMuted, height: 1.4),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        provider.isAmharic ? 'የሙከራ መግቢያ፡' : 'Demo Credentials:',
+                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppTheme.gold),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        provider.isAmharic
+                            ? '• አስተዳዳሪ (Admin): 911000000 | PIN: 0000'
+                            : '• Admin: 911000000 | PIN: 0000',
+                        style: const TextStyle(fontSize: 12, color: AppTheme.textMuted),
+                      ),
+                      Text(
+                        provider.isAmharic
+                            ? '• አባል (Member): 911123456 | PIN: 1234'
+: '• Member: 911123456 | PIN: 1234',
+style: const TextStyle(fontSize: 12, color: AppTheme.textMuted),
+),
+],
+),
+),
+],
+),
+),
+),
+),
+);
+}
 }
