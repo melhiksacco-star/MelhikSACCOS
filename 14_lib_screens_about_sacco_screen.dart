@@ -18,74 +18,81 @@ class AboutSaccoScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Column(
-                children: [
-                  const Icon(Icons.anchor_rounded, size: 48, color: AppTheme.gold),
-                  const SizedBox(height: 10),
-                  Text(
-                    strings.fullSaccoName,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.gold),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    strings.motto,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontStyle: FontStyle.italic, color: AppTheme.textMuted, fontSize: 13),
-                  ),
-                ],
-              ),
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: AppTheme.cardNavy,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppTheme.gold.withOpacity(0.4)),
+            ),
+            child: Column(
+              children: [
+                const Icon(Icons.anchor_rounded, size: 48, color: AppTheme.gold),
+                const SizedBox(height: 10),
+                Text(
+                  strings.fullSaccoName,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: AppTheme.gold),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  strings.motto,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontStyle: FontStyle.italic, color: AppTheme.textMuted, fontSize: 13),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 14),
-
+          const SizedBox(height: 16),
           _InfoBlock(
-            title: isAm ? 'ራዕይ (Vision)' : 'Our Vision',
-            body: isAm
-                ? 'በኢትዮጵያ ውስጥ ቀዳሚ፣ ታማኝ እና ዘመናዊ የዲጂታል ገንዘብ ቁጠባና ብድር ኅብረት ሥራ ማኅበር ሆኖ የአባላትን ኢኮኖሚያዊ ብልጽግና ማረጋገጥ።'
-                : 'To be a leading, trusted, and modern digital SACCO in Ethiopia, securing the economic prosperity of our members.',
+            title: isAm ? 'ራዕይ (Vision)' : 'Vision',
+            lines: [
+              isAm
+                  ? 'በኢትዮጵያ ውስጥ ታማኝ፣ ዘመናዊ እና በአባላቱ ሕይወት ላይ ተጨባጭ ለውጥ የሚያመጣ ቀዳሚ የገንዘብ ቁጠባና ብድር ኅብረት ሥራ ማኅበር መሆን።'
+                  : 'To become a premier, trusted, and technology-driven saving and credit cooperative transforming members livelihoods in Ethiopia.',
+            ],
           ),
           _InfoBlock(
-            title: isAm ? 'ተልዕኮ (Mission)' : 'Our Mission',
-            body: isAm
-                ? 'የቁጠባ ባህልን በማዳበር፣ ፍትሐዊ እና ፈጣን የብድር አገልግሎት በመስጠት የአባላትን ኑሮ ማሻሻል።'
-                : 'To foster a strong saving culture and provide fair, accessible credit services to uplift members' livelihoods.',
+            title: isAm ? 'ተልዕኮ (Mission)' : 'Mission',
+            lines: [
+              isAm
+                  ? 'የአባላትን የቁጠባ ባህል በማሳደግ፣ ፍትሐዊና ፈጣን የብድር አገልግሎት በመስጠት የአባላትን ኢኮኖሚያዊ ተጠቃሚነት ማረጋገጥ።'
+                  : 'To foster a strong saving culture and provide fair, accessible credit services to uplift members livelihoods.',
+            ],
           ),
           _InfoBlock(
-            title: isAm ? 'የቁጠባና ብድር ዋና መርሆዎች' : 'Core Savings & Credit Rules',
-            body: isAm
-                ? '• 1 ሼር (ዕጣ) ዋጋ = 1,000 ብር
-• መደበኛ ቁጠባ ዓመታዊ ወለድ = 5%
-• የብድር አቅም = ከተቆጠበው ገንዘብ እስከ 3 እጥፍ (3x)
-• ዓመታዊ የብድር ወለድ = 12%'
-                : '• 1 Share Price = 1,000 ETB
-• Regular Savings Annual Interest = 5%
-• Loan Capacity = Up to 3x of Regular Savings
-• Annual Loan Interest Rate = 12%',
+            title: isAm ? 'ዋና ዋና የቁጠባ እና ብድር መርሆዎች' : 'Core Savings & Loan Terms',
+            lines: isAm
+                ? [
+                    '• መደበኛ ቁጠባ ዓመታዊ ወለድ = 5%',
+                    '• የብድር አቅም = እስከቆጠቡት ገንዘብ 3 እጥፍ (3x)',
+                    '• ዓመታዊ የብድር ወለድ = 12%',
+                    '• 1 የባለቤትነት ሼር ዋጋ = 1,000 ብር',
+                  ]
+                : [
+                    '• Regular Savings Interest = 5% p.a.',
+                    '• Maximum Loan Capacity = 3x Regular Savings',
+                    '• Standard Loan Interest = 12% p.a.',
+                    '• 1 Share Price = 1,000 ETB',
+                  ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Text(
-            isAm ? 'የማኅበሩ መተዳደሪያ ደንብ እና መመሪያዎች' : 'Bylaws & Policy Documents',
+            isAm ? 'የማኅበሩ መተዳደሪያ ደንቦች እና መመሪያዎች' : 'Cooperative Bylaws & Policies',
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           ...provider.policyDocs.map(
             (doc) => Card(
-              margin: const EdgeInsets.only(bottom: 8),
+              margin: const EdgeInsets.only(bottom: 10),
               child: ListTile(
-                leading: const Icon(Icons.description_outlined, color: AppTheme.gold),
-                title: Text(isAm ? doc.titleAm : doc.titleEn, style: const TextStyle(fontSize: 14)),
+                leading: const Icon(Icons.description_rounded, color: AppTheme.gold),
+                title: Text(isAm ? doc.titleAm : doc.titleEn),
                 subtitle: Text(
-                  doc.fileName ?? (isAm ? 'ገና አልተጫነም' : 'Not uploaded yet'),
-                  style: const TextStyle(fontSize: 12, color: AppTheme.textMuted),
+                  doc.fileName ?? (isAm ? 'በማኅበሩ ጽ/ቤት የጸደቀ ሰነድ' : 'Official Approved Document'),
+                  style: const TextStyle(color: AppTheme.textMuted, fontSize: 12),
                 ),
-                trailing: Icon(
-                  doc.filePath != null ? Icons.check_circle : Icons.info_outline,
-                  color: doc.filePath != null ? AppTheme.success : AppTheme.textMuted,
-                ),
+                trailing: const Icon(Icons.verified, color: AppTheme.success, size: 20),
               ),
             ),
           ),
@@ -97,9 +104,9 @@ class AboutSaccoScreen extends StatelessWidget {
 
 class _InfoBlock extends StatelessWidget {
   final String title;
-  final String body;
+  final List<String> lines;
 
-  const _InfoBlock({required this.title, required this.body});
+  const _InfoBlock({required this.title, required this.lines});
 
   @override
   Widget build(BuildContext context) {
@@ -110,9 +117,14 @@ class _InfoBlock extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.gold)),
+            Text(title, style: const TextStyle(color: AppTheme.gold, fontWeight: FontWeight.bold, fontSize: 15)),
             const SizedBox(height: 8),
-            Text(body, style: const TextStyle(fontSize: 13, height: 1.5, color: AppTheme.textWhite)),
+            ...lines.map(
+              (line) => Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text(line, style: const TextStyle(color: AppTheme.textWhite, height: 1.4, fontSize: 13)),
+              ),
+            ),
           ],
         ),
       ),
