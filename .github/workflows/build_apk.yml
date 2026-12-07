@@ -25,28 +25,31 @@ jobs:
           flutter-version: '3.27.4'
           channel: 'stable'
 
-      - name: Organize project files, Logo, and initialize Android
+      - name: Organize project files and initialize Android
         run: |
           mkdir -p _src_backup
           for f in [0-9][0-9]_*.dart [0-9][0-9]_pubspec.yaml; do
             [ -f "$f" ] && cp "$f" "_src_backup/$f"
           done
-          [ -f "assets/logo.png" ] && cp "assets/logo.png" "_src_backup/logo.png"
-          [ -f "logo.png" ] && cp "logo.png" "_src_backup/logo.png"
+
+          # Find any uploaded logo image (logo.png, assets/logo.png, or first png/jpg in root)
+          LOGO_FILE=""
+          if [ -f "assets/logo.png" ]; then
+            LOGO_FILE="assets/logo.png"
+          elif [ -f "logo.png" ]; then
+            LOGO_FILE="logo.png"
+          elif [ -f "logo.jpg" ]; then
+            LOGO_FILE="logo.jpg"
+          else
+            FIRST_IMG=$(find . -maxdepth 2 -type f \( -iname "*logo*.png" -o -iname "*logo*.jpg" -o -iname "*.png" -o -iname "*.jpg" \) | head -n 1)
+            [ -n "$FIRST_IMG" ] && LOGO_FILE="$FIRST_IMG"
+          fi
+          [ -n "$LOGO_FILE" ] && cp "$LOGO_FILE" "_src_backup/logo.png"
 
           flutter create --org com.melhik.sacco --project-name melhik_sacco_app .
 
           rm -rf lib
           mkdir -p lib/theme lib/l10n lib/models lib/services lib/screens assets
-
-          [ -f "_src_backup/logo.png" ] && cp "_src_backup/logo.png" assets/logo.png
-
-          if [ -f "assets/logo.png" ]; then
-            for dir in android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi; do
-              mkdir -p "$dir"
-              cp "assets/logo.png" "$dir/ic_launcher.png"
-            done
-          fi
 
           [ -f "_src_backup/01_pubspec.yaml" ] && cp "_src_backup/01_pubspec.yaml" pubspec.yaml
           [ -f "_src_backup/02_lib_theme_app_theme.dart" ] && cp "_src_backup/02_lib_theme_app_theme.dart" lib/theme/app_theme.dart
@@ -65,6 +68,17 @@ jobs:
           [ -f "_src_backup/15_lib_screens_profile_screen.dart" ] && cp "_src_backup/15_lib_screens_profile_screen.dart" lib/screens/profile_screen.dart
           [ -f "_src_backup/16_lib_screens_admin_screen.dart" ] && cp "_src_backup/16_lib_screens_admin_screen.dart" lib/screens/admin_screen.dart
           [ -f "_src_backup/17_lib_main.dart" ] && cp "_src_backup/17_lib_main.dart" lib/main.dart
+
+          if [ -f "_src_backup/logo.png" ]; then
+            cp "_src_backup/logo.png" assets/logo.png
+            for dir in android/app/src/main/res/mipmap-*; do
+              [ -d "$dir" ] && cp assets/logo.png "$dir/ic_launcher.png"
+            done
+          else
+            # Remove assets/logo.png requirement from pubspec.yaml if no image is uploaded yet
+            sed -i '/assets:/d' pubspec.yaml
+            sed -i '/assets\/logo.png/d' pubspec.yaml
+          fi
 
           rm -rf _src_backup
 
