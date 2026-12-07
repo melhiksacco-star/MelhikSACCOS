@@ -626,6 +626,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 TextField(
                   controller: _firstNameCtrl,
                   readOnly: _lockMemberName,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\u1200-\u137F\s]')),
+                  ],
                   decoration: InputDecoration(
                     labelText: strings.firstName,
                     suffixIcon: _lockMemberName ? const Icon(Icons.lock, size: 16, color: AppTheme.gold) : null,
@@ -635,6 +638,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 TextField(
                   controller: _fatherNameCtrl,
                   readOnly: _lockMemberName,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\u1200-\u137F\s]')),
+                  ],
                   decoration: InputDecoration(
                     labelText: strings.fatherName,
                     suffixIcon: _lockMemberName ? const Icon(Icons.lock, size: 16, color: AppTheme.gold) : null,
@@ -644,6 +650,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 TextField(
                   controller: _grandFatherCtrl,
                   readOnly: _lockMemberName,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\u1200-\u137F\s]')),
+                  ],
                   decoration: InputDecoration(
                     labelText: strings.grandFatherName,
                     suffixIcon: _lockMemberName ? const Icon(Icons.lock, size: 16, color: AppTheme.gold) : null,
@@ -669,6 +678,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         controller: _ageCtrl,
                         readOnly: _lockMemberDob,
                         keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(3),
+                        ],
                         decoration: InputDecoration(labelText: strings.age),
                       ),
                     ),
@@ -741,6 +754,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         child: TextField(
                           controller: _otpCtrl,
                           keyboardType: TextInputType.number,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                            LengthLimitingTextInputFormatter(6),
+                          ],
                           decoration: InputDecoration(
                             labelText: isAm ? 'ባለ 6 አሃዝ OTP ያስገቡ' : 'Enter 6-Digit OTP',
                           ),
@@ -808,7 +825,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   controller: _benFaydaCtrl,
                   readOnly: _lockBenFayda,
                   keyboardType: TextInputType.number,
-                  inputFormatters: [LengthLimitingTextInputFormatter(16)],
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(16),
+                  ],
                   decoration: InputDecoration(
                     labelText: strings.faydaFan,
                     suffixIcon: _lockBenFayda ? const Icon(Icons.lock, size: 16, color: AppTheme.gold) : null,
@@ -818,6 +838,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 TextField(
                   controller: _benFirstCtrl,
                   readOnly: _lockBenName,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\u1200-\u137F\s]')),
+                  ],
                   decoration: InputDecoration(
                     labelText: strings.firstName,
                     suffixIcon: _lockBenName ? const Icon(Icons.lock, size: 16, color: AppTheme.gold) : null,
@@ -827,6 +850,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 TextField(
                   controller: _benFatherCtrl,
                   readOnly: _lockBenName,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\u1200-\u137F\s]')),
+                  ],
                   decoration: InputDecoration(
                     labelText: strings.fatherName,
                     suffixIcon: _lockBenName ? const Icon(Icons.lock, size: 16, color: AppTheme.gold) : null,
@@ -836,6 +862,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 TextField(
                   controller: _benGrandFatherCtrl,
                   readOnly: _lockBenName,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\u1200-\u137F\s]')),
+                  ],
                   decoration: InputDecoration(
                     labelText: strings.grandFatherName,
                     suffixIcon: _lockBenName ? const Icon(Icons.lock, size: 16, color: AppTheme.gold) : null,
@@ -887,6 +916,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 TextField(
                   controller: _regFeeCtrl,
                   keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
                   decoration: InputDecoration(
                     labelText: isAm ? '1. የምዝገባ ክፍያ (ብር)' : '1. Registration Fee (ETB)',
                   ),
@@ -895,6 +925,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 TextField(
                   controller: _shareFeeCtrl,
                   keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
                   decoration: InputDecoration(
                     labelText: isAm ? '2. የዕጣ / ሼር ክፍያ (ብር)' : '2. Share Capital Payment (ETB)',
                   ),
@@ -903,6 +934,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 TextField(
                   controller: _savingFeeCtrl,
                   keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
                   decoration: InputDecoration(
                     labelText: isAm ? '3. መደበኛ ቁጠባ (ብር)' : '3. Initial Regular Savings (ETB)',
                   ),
@@ -911,6 +943,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 TextField(
                   controller: _serviceFeeCtrl,
                   keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
                   decoration: InputDecoration(
                     labelText: isAm ? '4. የሥራ ማስኬጃ ክፍያ (ብር)' : '4. Service / Admin Fee (ETB)',
                   ),
