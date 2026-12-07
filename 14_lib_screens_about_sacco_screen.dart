@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../l10n/app_strings.dart';
 import '../services/sacco_provider.dart';
 import '../theme/app_theme.dart';
+import '../widgets/member_header_banner.dart';
 
 class AboutSaccoScreen extends StatelessWidget {
   const AboutSaccoScreen({super.key});
@@ -18,6 +19,7 @@ class AboutSaccoScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const MemberHeaderBanner(),
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
@@ -78,19 +80,19 @@ class AboutSaccoScreen extends StatelessWidget {
                 ? [
                     '• መደበኛ ቁጠባ ዓመታዊ ወለድ = 5%',
                     '• የብድር አቅም = እስከቆጠቡት ገንዘብ 3 እጥፍ (3x)',
-                    '• ዓመታዊ የብድር ወለድ = 12%',
+                    '• ዓመታዊ የብድር ወለድ = 12% (በቀሪ ሒሳብ ላይ የሚታሰብ)',
                     '• 1 የባለቤትነት ሼር ዋጋ = 1,000 ብር',
                   ]
                 : [
                     '• Regular Savings Interest = 5% p.a.',
                     '• Maximum Loan Capacity = 3x Regular Savings',
-                    '• Standard Loan Interest = 12% p.a.',
+                    '• Standard Loan Interest = 12% p.a. (Declining Balance)',
                     '• 1 Share Price = 1,000 ETB',
                   ],
           ),
           const SizedBox(height: 10),
           Text(
-            isAm ? 'የማኅበሩ መተዳደሪያ ደንቦች እና መመሪያዎች' : 'Cooperative Bylaws & Policies',
+            isAm ? 'የማኅበሩ መተዳደሪያ ደንብ እና 5ቱ መመሪያዎች' : 'Cooperative Bylaw & 5 Policies',
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 10),
