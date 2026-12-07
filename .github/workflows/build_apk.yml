@@ -1,0 +1,92 @@
+name: Build Melhik SACCO APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.4'
+          channel: 'stable'
+
+      - name: Organize project files, Logo, and initialize Android
+        run: |
+          mkdir -p _src_backup
+          for f in [0-9][0-9]_*.dart [0-9][0-9]_pubspec.yaml; do
+            [ -f "$f" ] && cp "$f" "_src_backup/$f"
+          done
+          [ -f "assets/logo.png" ] && cp "assets/logo.png" "_src_backup/logo.png"
+          [ -f "logo.png" ] && cp "logo.png" "_src_backup/logo.png"
+
+          flutter create --org com.melhik.sacco --project-name melhik_sacco_app .
+
+          rm -rf lib
+          mkdir -p lib/theme lib/l10n lib/models lib/services lib/screens assets
+
+          [ -f "_src_backup/logo.png" ] && cp "_src_backup/logo.png" assets/logo.png
+
+          if [ -f "assets/logo.png" ]; then
+            for dir in android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi; do
+              mkdir -p "$dir"
+              cp "assets/logo.png" "$dir/ic_launcher.png"
+            done
+          fi
+
+          [ -f "_src_backup/01_pubspec.yaml" ] && cp "_src_backup/01_pubspec.yaml" pubspec.yaml
+          [ -f "_src_backup/02_lib_theme_app_theme.dart" ] && cp "_src_backup/02_lib_theme_app_theme.dart" lib/theme/app_theme.dart
+          [ -f "_src_backup/03_lib_l10n_app_strings.dart" ] && cp "_src_backup/03_lib_l10n_app_strings.dart" lib/l10n/app_strings.dart
+          [ -f "_src_backup/04_lib_models_sacco_models.dart" ] && cp "_src_backup/04_lib_models_sacco_models.dart" lib/models/sacco_models.dart
+          [ -f "_src_backup/05_lib_services_sacco_provider.dart" ] && cp "_src_backup/05_lib_services_sacco_provider.dart" lib/services/sacco_provider.dart
+          [ -f "_src_backup/06_lib_services_export_service.dart" ] && cp "_src_backup/06_lib_services_export_service.dart" lib/services/export_service.dart
+          [ -f "_src_backup/07_lib_screens_onboarding_screen.dart" ] && cp "_src_backup/07_lib_screens_onboarding_screen.dart" lib/screens/onboarding_screen.dart
+          [ -f "_src_backup/08_lib_screens_login_screen.dart" ] && cp "_src_backup/08_lib_screens_login_screen.dart" lib/screens/login_screen.dart
+          [ -f "_src_backup/09_lib_screens_registration_screen.dart" ] && cp "_src_backup/09_lib_screens_registration_screen.dart" lib/screens/registration_screen.dart
+          [ -f "_src_backup/10_lib_screens_main_nav_screen.dart" ] && cp "_src_backup/10_lib_screens_main_nav_screen.dart" lib/screens/main_nav_screen.dart
+          [ -f "_src_backup/11_lib_screens_home_screen.dart" ] && cp "_src_backup/11_lib_screens_home_screen.dart" lib/screens/home_screen.dart
+          [ -f "_src_backup/12_lib_screens_statement_screen.dart" ] && cp "_src_backup/12_lib_screens_statement_screen.dart" lib/screens/statement_screen.dart
+          [ -f "_src_backup/13_lib_screens_loans_screen.dart" ] && cp "_src_backup/13_lib_screens_loans_screen.dart" lib/screens/loans_screen.dart
+          [ -f "_src_backup/14_lib_screens_about_sacco_screen.dart" ] && cp "_src_backup/14_lib_screens_about_sacco_screen.dart" lib/screens/about_sacco_screen.dart
+          [ -f "_src_backup/15_lib_screens_profile_screen.dart" ] && cp "_src_backup/15_lib_screens_profile_screen.dart" lib/screens/profile_screen.dart
+          [ -f "_src_backup/16_lib_screens_admin_screen.dart" ] && cp "_src_backup/16_lib_screens_admin_screen.dart" lib/screens/admin_screen.dart
+          [ -f "_src_backup/17_lib_main.dart" ] && cp "_src_backup/17_lib_main.dart" lib/main.dart
+
+          rm -rf _src_backup
+
+          cat << 'EOF' > android/app/proguard-rules.pro
+          -keep class com.google.mlkit.** { *; }
+          -dontwarn com.google.mlkit.**
+          EOF
+
+          if [ -f "android/app/build.gradle.kts" ]; then
+            sed -i 's/signingConfig = signingConfigs.getByName("debug")/signingConfig = signingConfigs.getByName("debug")\n            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")/g' android/app/build.gradle.kts
+          elif [ -f "android/app/build.gradle" ]; then
+            sed -i 's/signingConfig = signingConfigs.debug/signingConfig = signingConfigs.debug\n            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"/g' android/app/build.gradle
+          fi
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Android APK
+        run: flutter build apk --release
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Melhik-SACCO-App
+          path: build/app/outputs/flutter-apk/app-release.apk
