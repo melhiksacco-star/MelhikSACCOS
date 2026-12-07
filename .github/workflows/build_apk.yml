@@ -49,7 +49,7 @@ jobs:
           flutter create --org com.melhik.sacco --project-name melhik_sacco_app .
 
           rm -rf lib
-          mkdir -p lib/theme lib/l10n lib/models lib/services lib/screens assets
+          mkdir -p lib/theme lib/l10n lib/models lib/services lib/screens lib/widgets assets
 
           [ -f "_src_backup/01_pubspec.yaml" ] && cp "_src_backup/01_pubspec.yaml" pubspec.yaml
           [ -f "_src_backup/02_lib_theme_app_theme.dart" ] && cp "_src_backup/02_lib_theme_app_theme.dart" lib/theme/app_theme.dart
@@ -68,6 +68,7 @@ jobs:
           [ -f "_src_backup/15_lib_screens_profile_screen.dart" ] && cp "_src_backup/15_lib_screens_profile_screen.dart" lib/screens/profile_screen.dart
           [ -f "_src_backup/16_lib_screens_admin_screen.dart" ] && cp "_src_backup/16_lib_screens_admin_screen.dart" lib/screens/admin_screen.dart
           [ -f "_src_backup/17_lib_main.dart" ] && cp "_src_backup/17_lib_main.dart" lib/main.dart
+          [ -f "_src_backup/18_lib_widgets_member_header_banner.dart" ] && cp "_src_backup/18_lib_widgets_member_header_banner.dart" lib/widgets/member_header_banner.dart
 
           if [ -f "_src_backup/logo.png" ]; then
             cp "_src_backup/logo.png" assets/logo.png
