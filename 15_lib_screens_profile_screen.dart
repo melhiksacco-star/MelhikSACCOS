@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../l10n/app_strings.dart';
 import '../services/sacco_provider.dart';
 import '../theme/app_theme.dart';
+import '../widgets/member_header_banner.dart';
 import 'login_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -21,6 +22,7 @@ class ProfileScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const MemberHeaderBanner(),
           Center(
             child: CircleAvatar(
               radius: 46,
