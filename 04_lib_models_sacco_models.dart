@@ -1,316 +1,152 @@
-class MemberModel {
-  String id;
-  String firstName;
-  String fatherName;
-  String grandFatherName;
-  String faydaFan;
-  String phone;
-  String dob;
-  int age;
-  String gender;
-  String nationality;
-  String address;
-  String occupation;
-  String pin;
-  bool isAdmin;
-  bool isApproved;
-  String? photoPath;
+import 'package:flutter/foundation.dart';
 
-  String benFirstName;
-  String benFatherName;
-  String benGrandFatherName;
-  String benFaydaFan;
-  String benDob;
-  int benAge;
-  String benGender;
-  String benPhone;
-  String benRelationship;
+enum TransactionType { deposit, withdrawal, loanDisbursement, loanRepayment, interest }
 
-  double savings;
-  int sharesCount;
-  double loanTaken;
-  double loanPaid;
-  double dividend;
+enum LoanStatus { pending, approved, active, rejected, completed }
 
-  MemberModel({
-    required this.id,
-    required this.firstName,
-    required this.fatherName,
-    required this.grandFatherName,
-    required this.faydaFan,
+class Beneficiary {
+  final String fullName;
+  final String relationship;
+  final String phone;
+  final double sharePercentage;
+
+  Beneficiary({
+    required this.fullName,
+    required this.relationship,
     required this.phone,
-    required this.dob,
-    required this.age,
-    required this.gender,
-    this.nationality = 'ኢትዮጵያዊ (Ethiopian)',
-    required this.address,
-    required this.occupation,
-    required this.pin,
-    this.isAdmin = false,
-    this.isApproved = true,
-    this.photoPath,
-    required this.benFirstName,
-    required this.benFatherName,
-    required this.benGrandFatherName,
-    required this.benFaydaFan,
-    this.benDob = '01/Jan/1995',
-    this.benAge = 30,
-    this.benGender = 'ሴት',
-    required this.benPhone,
-    required this.benRelationship,
-    this.savings = 0.0,
-    this.sharesCount = 0,
-    this.loanTaken = 0.0,
-    this.loanPaid = 0.0,
-    this.dividend = 0.0,
+    this.sharePercentage = 100.0,
   });
 
-  String get fullName => '$firstName $fatherName $grandFatherName'.trim();
-  String get benFullName => '$benFirstName $benFatherName $benGrandFatherName'.trim();
-  double get shareValue => sharesCount * 1000.0;
-  double get savingsInterest5Percent => savings * 0.05;
-  double get loanCapacity3x => savings * 3.0;
-  double get remainingLoan => (loanTaken - loanPaid) < 0 ? 0.0 : (loanTaken - loanPaid);
+  Map<String, dynamic> toMap() {
+    return {
+      'fullName': fullName,
+      'relationship': relationship,
+      'phone': phone,
+      'sharePercentage': sharePercentage,
+    };
+  }
 
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'firstName': firstName,
-        'fatherName': fatherName,
-        'grandFatherName': grandFatherName,
-        'faydaFan': faydaFan,
-        'phone': phone,
-        'dob': dob,
-        'age': age,
-        'gender': gender,
-        'nationality': nationality,
-        'address': address,
-        'occupation': occupation,
-        'pin': pin,
-        'isAdmin': isAdmin,
-        'isApproved': isApproved,
-        'photoPath': photoPath,
-        'benFirstName': benFirstName,
-        'benFatherName': benFatherName,
-        'benGrandFatherName': benGrandFatherName,
-        'benFaydaFan': benFaydaFan,
-        'benDob': benDob,
-        'benAge': benAge,
-        'benGender': benGender,
-        'benPhone': benPhone,
-        'benRelationship': benRelationship,
-        'savings': savings,
-        'sharesCount': sharesCount,
-        'loanTaken': loanTaken,
-        'loanPaid': loanPaid,
-        'dividend': dividend,
-      };
-
-  factory MemberModel.fromJson(Map<String, dynamic> j) => MemberModel(
-        id: j['id'] ?? '',
-        firstName: j['firstName'] ?? '',
-        fatherName: j['fatherName'] ?? '',
-        grandFatherName: j['grandFatherName'] ?? '',
-        faydaFan: j['faydaFan'] ?? '',
-        phone: j['phone'] ?? '',
-        dob: j['dob'] ?? '',
-        age: j['age'] ?? 25,
-        gender: j['gender'] ?? 'ወንድ',
-        nationality: j['nationality'] ?? 'ኢትዮጵያዊ (Ethiopian)',
-        address: j['address'] ?? '',
-        occupation: j['occupation'] ?? '',
-        pin: j['pin'] ?? '1234',
-        isAdmin: j['isAdmin'] ?? false,
-        isApproved: j['isApproved'] ?? true,
-        photoPath: j['photoPath'],
-        benFirstName: j['benFirstName'] ?? '',
-        benFatherName: j['benFatherName'] ?? '',
-        benGrandFatherName: j['benGrandFatherName'] ?? '',
-        benFaydaFan: j['benFaydaFan'] ?? '',
-        benDob: j['benDob'] ?? '',
-        benAge: j['benAge'] ?? 25,
-        benGender: j['benGender'] ?? 'ሴት',
-        benPhone: j['benPhone'] ?? '',
-        benRelationship: j['benRelationship'] ?? 'እህት',
-        savings: (j['savings'] ?? 0).toDouble(),
-        sharesCount: j['sharesCount'] ?? 0,
-        loanTaken: (j['loanTaken'] ?? 0).toDouble(),
-        loanPaid: (j['loanPaid'] ?? 0).toDouble(),
-        dividend: (j['dividend'] ?? 0).toDouble(),
-      );
+  factory Beneficiary.fromMap(Map<String, dynamic> map) {
+    return Beneficiary(
+      fullName: map['fullName'] ?? '',
+      relationship: map['relationship'] ?? '',
+      phone: map['phone'] ?? '',
+      sharePercentage: (map['sharePercentage'] ?? 100.0).toDouble(),
+    );
+  }
 }
 
-class PaymentRequestModel {
-  String id;
-  String memberId;
-  String memberName;
-  String type;
-  double amount;
-  String receiptNo;
-  String date;
-  String? receiptImagePath;
-  bool isApproved;
+class Member {
+  final String id;
+  final String fullName;
+  final String gender;
+  final int age;
+  final String phone;
+  final String address;
+  final String occupation;
+  final DateTime registrationDate;
+  double savingsBalance;
+  double shareCapital;
+  bool isActive;
+  final Beneficiary? beneficiary;
 
-  PaymentRequestModel({
+  Member({
+    required this.id,
+    required this.fullName,
+    required this.gender,
+    required this.age,
+    required this.phone,
+    required this.address,
+    this.occupation = '',
+    required this.registrationDate,
+    this.savingsBalance = 0.0,
+    this.shareCapital = 0.0,
+    this.isActive = true,
+    this.beneficiary,
+  });
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'fullName': fullName,
+      'gender': gender,
+      'age': age,
+      'phone': phone,
+      'address': address,
+      'occupation': occupation,
+      'registrationDate': registrationDate.toIso8601String(),
+      'savingsBalance': savingsBalance,
+      'shareCapital': shareCapital,
+      'isActive': isActive,
+      'beneficiary': beneficiary?.toMap(),
+    };
+  }
+
+  factory Member.fromMap(Map<String, dynamic> map) {
+    return Member(
+      id: map['id'] ?? '',
+      fullName: map['fullName'] ?? '',
+      gender: map['gender'] ?? 'Male',
+      age: map['age'] ?? 18,
+      phone: map['phone'] ?? '',
+      address: map['address'] ?? '',
+      occupation: map['occupation'] ?? '',
+      registrationDate: DateTime.tryParse(map['registrationDate'] ?? '') ?? DateTime.now(),
+      savingsBalance: (map['savingsBalance'] ?? 0.0).toDouble(),
+      shareCapital: (map['shareCapital'] ?? 0.0).toDouble(),
+      isActive: map['isActive'] ?? true,
+      beneficiary: map['beneficiary'] != null ? Beneficiary.fromMap(map['beneficiary']) : null,
+    );
+  }
+}
+
+class SaccoTransaction {
+  final String id;
+  final String memberId;
+  final String memberName;
+  final TransactionType type;
+  final double amount;
+  final DateTime date;
+  final String description;
+
+  SaccoTransaction({
     required this.id,
     required this.memberId,
     required this.memberName,
     required this.type,
     required this.amount,
-    required this.receiptNo,
     required this.date,
-    this.receiptImagePath,
-    this.isApproved = false,
+    this.description = '',
   });
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'memberId': memberId,
-        'memberName': memberName,
-        'type': type,
-        'amount': amount,
-        'receiptNo': receiptNo,
-        'date': date,
-        'receiptImagePath': receiptImagePath,
-        'isApproved': isApproved,
-      };
-
-  factory PaymentRequestModel.fromJson(Map<String, dynamic> j) => PaymentRequestModel(
-        id: j['id'],
-        memberId: j['memberId'],
-        memberName: j['memberName'],
-        type: j['type'],
-        amount: (j['amount'] ?? 0).toDouble(),
-        receiptNo: j['receiptNo'],
-        date: j['date'],
-        receiptImagePath: j['receiptImagePath'],
-        isApproved: j['isApproved'] ?? false,
-      );
 }
 
-class LoanRequestModel {
-  String id;
-  String memberId;
-  String memberName;
-  String loanType;
-  double amount;
-  int months;
-  double monthlyPayment;
-  double totalInterest;
-  double totalReturn;
-  String purpose;
-  String guarantorId;
-  String date;
-  bool isApproved;
+class Loan {
+  final String id;
+  final String memberId;
+  final String memberName;
+  final double principalAmount;
+  final double interestRate;
+  final int durationMonths;
+  final DateTime requestDate;
+  DateTime? approvalDate;
+  double remainingBalance;
+  LoanStatus status;
+  final String purpose;
 
-  LoanRequestModel({
+  Loan({
     required this.id,
     required this.memberId,
     required this.memberName,
-    required this.loanType,
-    required this.amount,
-    required this.months,
-    required this.monthlyPayment,
-    required this.totalInterest,
-    required this.totalReturn,
-    required this.purpose,
-    required this.guarantorId,
-    required this.date,
-    this.isApproved = false,
+    required this.principalAmount,
+    required this.interestRate,
+    required this.durationMonths,
+    required this.requestDate,
+    this.approvalDate,
+    required this.remainingBalance,
+    this.status = LoanStatus.pending,
+    this.purpose = '',
   });
 
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'memberId': memberId,
-        'memberName': memberName,
-        'loanType': loanType,
-        'amount': amount,
-        'months': months,
-        'monthlyPayment': monthlyPayment,
-        'totalInterest': totalInterest,
-        'totalReturn': totalReturn,
-        'purpose': purpose,
-        'guarantorId': guarantorId,
-        'date': date,
-        'isApproved': isApproved,
-      };
-
-  factory LoanRequestModel.fromJson(Map<String, dynamic> j) => LoanRequestModel(
-        id: j['id'],
-        memberId: j['memberId'],
-        memberName: j['memberName'],
-        loanType: j['loanType'],
-        amount: (j['amount'] ?? 0).toDouble(),
-        months: j['months'] ?? 12,
-        monthlyPayment: (j['monthlyPayment'] ?? 0).toDouble(),
-        totalInterest: (j['totalInterest'] ?? 0).toDouble(),
-        totalReturn: (j['totalReturn'] ?? 0).toDouble(),
-        purpose: j['purpose'],
-        guarantorId: j['guarantorId'],
-        date: j['date'],
-        isApproved: j['isApproved'] ?? false,
-      );
-}
-
-class ExpenseModel {
-  String id;
-  String reason;
-  double amount;
-  String spentBy;
-  String date;
-
-  ExpenseModel({
-    required this.id,
-    required this.reason,
-    required this.amount,
-    required this.spentBy,
-    required this.date,
-  });
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'reason': reason,
-        'amount': amount,
-        'spentBy': spentBy,
-        'date': date,
-      };
-
-  factory ExpenseModel.fromJson(Map<String, dynamic> j) => ExpenseModel(
-        id: j['id'],
-        reason: j['reason'],
-        amount: (j['amount'] ?? 0).toDouble(),
-        spentBy: j['spentBy'],
-        date: j['date'],
-      );
-}
-
-class PolicyDocModel {
-  String key;
-  String titleAm;
-  String titleEn;
-  String? filePath;
-  String? fileName;
-
-  PolicyDocModel({
-    required this.key,
-    required this.titleAm,
-    required this.titleEn,
-    this.filePath,
-    this.fileName,
-  });
-
-  Map<String, dynamic> toJson() => {
-        'key': key,
-        'titleAm': titleAm,
-        'titleEn': titleEn,
-        'filePath': filePath,
-        'fileName': fileName,
-      };
-
-  factory PolicyDocModel.fromJson(Map<String, dynamic> j) => PolicyDocModel(
-        key: j['key'],
-        titleAm: j['titleAm'],
-        titleEn: j['titleEn'],
-        filePath: j['filePath'],
-        fileName: j['fileName'],
-      );
+  double get totalRepayable => principalAmount + (principalAmount * (interestRate / 100) * (durationMonths / 12));
+  double get monthlyInstallment => totalRepayable / durationMonths;
 }
