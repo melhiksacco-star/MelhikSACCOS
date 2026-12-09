@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:excel/excel.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
@@ -10,12 +11,30 @@ import '../models/sacco_models.dart';
 class ExportService {
   static final _currencyFmt = NumberFormat('#,##0.00', 'en_US');
 
+  static Future<pw.Font?> _loadEthiopicFont() async {
+    try {
+      final fontData = await rootBundle.load('assets/fonts/NotoSansEthiopic-Regular.ttf');
+      return pw.Font.ttf(fontData);
+    } catch (_) {
+      return null;
+    }
+  }
+
   static Future<void> generateMemberStatementPdf({
     required MemberModel member,
     required List<PaymentRequestModel> payments,
     required List<LoanRequestModel> loans,
   }) async {
-    final pdf = pw.Document();
+    final ethiopicFont = await _loadEthiopicFont();
+    final pdf = pw.Document(
+      theme: ethiopicFont != null
+          ? pw.ThemeData.withFont(
+              base: ethiopicFont,
+              bold: ethiopicFont,
+            )
+          : null,
+    );
+
     final memberPayments = payments.where((p) => p.memberId == member.id).toList();
     final memberLoans = loans.where((l) => l.memberId == member.id).toList();
 
@@ -37,15 +56,16 @@ class ExportService {
                   crossAxisAlignment: pw.CrossAxisAlignment.start,
                   children: [
                     pw.Text(
-                      'MELHIK SACCO LTD.',
+                      'MELHIK SACCO LTD. / መልሕቅ የገንዘብ ቁጠባና ብድር ኃ/የተ/መ/ሥ/ማ',
                       style: pw.TextStyle(
                         color: PdfColor.fromHex('#E5B84B'),
-                        fontSize: 18,
+                        fontSize: 13,
                         fontWeight: pw.FontWeight.bold,
                       ),
                     ),
+                    pw.SizedBox(height: 4),
                     pw.Text(
-                      'Member Financial Statement',
+                      'Member Financial Statement / የአባል የሂሳብ መግለጫ',
                       style: const pw.TextStyle(color: PdfColors.white, fontSize: 11),
                     ),
                   ],
@@ -73,7 +93,9 @@ class ExportService {
             headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, color: PdfColors.white),
             headerDecoration: pw.BoxDecoration(color: PdfColor.fromHex('#132232')),
             data: [
-              ['Regular Savings Balance', _currencyFmt.format(member.savings)],
+              ['Regular Savings (መደበኛ ቁጠባ)', _currencyFmt.format(member.regularSavings)],
+              ['Voluntary Savings (የፍላጎት ቁጠባ)', _currencyFmt.format(member.voluntarySavings)],
+              ['Total Savings Balance (ጠቅላላ ቁጠባ)', _currencyFmt.format(member.savings)],
               ['Estimated Annual Interest (5%)', _currencyFmt.format(member.savingsInterest5Percent)],
               ['Shares (${member.sharesCount} @ 1,000 ETB)', _currencyFmt.format(member.shareValue)],
               ['Loan Eligibility Capacity (3x)', _currencyFmt.format(member.loanCapacity3x)],
@@ -103,7 +125,9 @@ class ExportService {
                         p.type.toUpperCase(),
                         p.receiptNo,
                         _currencyFmt.format(p.amount),
-                        p.isApproved ? 'Approved' : 'Pending',
+                        p.isApproved
+                            ? 'Approved'
+                            : (p.rejectionReason != null ? 'Rejected' : 'Pending'),
                       ])
                   .toList(),
             ),
@@ -128,7 +152,9 @@ class ExportService {
                         _currencyFmt.format(l.amount),
                         '${l.months}',
                         _currencyFmt.format(l.totalReturn),
-                        l.isApproved ? 'Approved' : 'Pending',
+                        l.isApproved
+                            ? 'Approved'
+                            : (l.rejectionReason != null ? 'Rejected' : 'Pending'),
                       ])
                   .toList(),
             ),
@@ -145,6 +171,7 @@ class ExportService {
   static Future<String> exportSaccoReportExcel({
     required List<MemberModel> members,
     required List<ExpenseModel> expenses,
+    List<LedgerTransactionModel> ledgerTransactions = const [],
   }) async {
     final excel = Excel.createExcel();
     final Sheet sheet = excel['Members_Report'];
@@ -157,7 +184,9 @@ class ExportService {
       TextCellValue('Age'),
       TextCellValue('Phone'),
       TextCellValue('Fayda FAN'),
-      TextCellValue('Savings (ETB)'),
+      TextCellValue('Regular Savings (ETB)'),
+      TextCellValue('Voluntary Savings (ETB)'),
+      TextCellValue('Total Savings (ETB)'),
       TextCellValue('Shares Count'),
       TextCellValue('Share Value (ETB)'),
       TextCellValue('Loan Taken (ETB)'),
@@ -175,6 +204,8 @@ class ExportService {
         IntCellValue(m.age),
         TextCellValue('+251${m.phone}'),
         TextCellValue(m.faydaFan),
+        DoubleCellValue(m.regularSavings),
+        DoubleCellValue(m.voluntarySavings),
         DoubleCellValue(m.savings),
         IntCellValue(m.sharesCount),
         DoubleCellValue(m.shareValue),
@@ -205,14 +236,42 @@ class ExportService {
       ]);
     }
 
-    final dir = await getApplicationDocumentsDirectory();
-    final filePath =
-        '${dir.path}/Melhik_SACCO_Report_${DateFormat('yyyyMMdd_HHmm').format(DateTime.now())}.xlsx';
-    final fileBytes = excel.save();
-    if (fileBytes != null) {
-      final file = File(filePath);
-      await file.writeAsBytes(fileBytes, flush: true);
-    }
-    return filePath;
-  }
+    if (ledgerTransactions.isNotEmpty) {
+      final Sheet ledgerSheet = excel['Ledger_History'];
+      ledgerSheet.appendRow([
+        TextCellValue('Txn ID'),
+        TextCellValue('Date'),
+        TextCellValue('Member ID'),
+        TextCellValue('Member Name'),
+        TextCellValue('Category'),
+        TextCellValue('Description'),
+        TextCellValue('Type'),
+        TextCellValue('Amount (ETB)'),
+        TextCellValue('Reference No'),
+      ]);
+
+      for (final t in ledgerTransactions) {
+        ledgerSheet.appendRow([
+          TextCellValue(t.id),
+          TextCellValue(t.date),
+          TextCellValue(t.memberId),
+          TextCellValue(t.memberName),
+          TextCellValue(t.category),
+          TextCellValue(t.description),
+          TextCellValue(t.isCredit ? 'CREDIT (ገቢ)' : 'DEBIT (ወጪ)'),
+          DoubleCellValue(t.amount),
+TextCellValue(t.referenceNo),
+]);
+}
+}
+final dir = await getApplicationDocumentsDirectory();
+final filePath =
+'${dir.path}/Melhik_SACCO_Report_${DateFormat('yyyyMMdd_HHmm').format(DateTime.now())}.xlsx';
+final fileBytes = excel.save();
+if (fileBytes != null) {
+final file = File(filePath);
+await file.writeAsBytes(fileBytes, flush: true);
+}
+return filePath;
+}
 }
