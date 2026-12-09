@@ -3,13 +3,25 @@ class MemberModel {
   String firstName;
   String fatherName;
   String grandFatherName;
+  String fullNameAm;
+  String fullNameEn;
   String faydaFan;
   String phone;
   String dob;
+  String dobEth;
+  String dobGreg;
   int age;
   String gender;
+  String genderAm;
+  String genderEn;
   String nationality;
   String address;
+  String cityAm;
+  String cityEn;
+  String subCityAm;
+  String subCityEn;
+  String woredaAm;
+  String woredaEn;
   String occupation;
   String pin;
   bool isAdmin;
@@ -19,15 +31,26 @@ class MemberModel {
   String benFirstName;
   String benFatherName;
   String benGrandFatherName;
+  String benFullNameAm;
+  String benFullNameEn;
   String benFaydaFan;
   String benDob;
+  String benDobEth;
+  String benDobGreg;
   int benAge;
   String benGender;
+  String benGenderAm;
+  String benGenderEn;
   String benPhone;
+  String benCityAm;
+  String benCityEn;
+  String benSubCityAm;
+  String benSubCityEn;
+  String benWoredaAm;
+  String benWoredaEn;
   String benRelationship;
 
-  double regularSavings;
-  double voluntarySavings;
+  double savings;
   int sharesCount;
   double loanTaken;
   double loanPaid;
@@ -38,13 +61,25 @@ class MemberModel {
     required this.firstName,
     required this.fatherName,
     required this.grandFatherName,
+    this.fullNameAm = '',
+    this.fullNameEn = '',
     required this.faydaFan,
     required this.phone,
     required this.dob,
+    this.dobEth = '',
+    this.dobGreg = '',
     required this.age,
     required this.gender,
+    this.genderAm = '',
+    this.genderEn = '',
     this.nationality = 'ኢትዮጵያዊ (Ethiopian)',
     required this.address,
+    this.cityAm = '',
+    this.cityEn = '',
+    this.subCityAm = '',
+    this.subCityEn = '',
+    this.woredaAm = '',
+    this.woredaEn = '',
     required this.occupation,
     required this.pin,
     this.isAdmin = false,
@@ -53,33 +88,45 @@ class MemberModel {
     required this.benFirstName,
     required this.benFatherName,
     required this.benGrandFatherName,
+    this.benFullNameAm = '',
+    this.benFullNameEn = '',
     required this.benFaydaFan,
     this.benDob = '01/Jan/1995',
+    this.benDobEth = '',
+    this.benDobGreg = '',
     this.benAge = 30,
     this.benGender = 'ሴት',
+    this.benGenderAm = '',
+    this.benGenderEn = '',
     required this.benPhone,
+    this.benCityAm = '',
+    this.benCityEn = '',
+    this.benSubCityAm = '',
+    this.benSubCityEn = '',
+    this.benWoredaAm = '',
+    this.benWoredaEn = '',
     required this.benRelationship,
-    double savings = 0.0,
-    double? regularSavings,
-    this.voluntarySavings = 0.0,
+    this.savings = 0.0,
     this.sharesCount = 0,
     this.loanTaken = 0.0,
     this.loanPaid = 0.0,
     this.dividend = 0.0,
-  }) : regularSavings = regularSavings ?? savings;
+  });
 
-  double get savings => regularSavings + voluntarySavings;
-
-  set savings(double val) {
-    regularSavings = val - voluntarySavings;
-    if (regularSavings < 0) {
-      regularSavings = val;
-      voluntarySavings = 0;
+  String get fullName {
+    if (fullNameAm.isNotEmpty || fullNameEn.isNotEmpty) {
+      return [fullNameAm, fullNameEn].where((e) => e.isNotEmpty).join(' / ');
     }
+    return '$firstName $fatherName $grandFatherName'.trim();
   }
 
-  String get fullName => '$firstName $fatherName $grandFatherName'.trim();
-  String get benFullName => '$benFirstName $benFatherName $benGrandFatherName'.trim();
+  String get benFullName {
+    if (benFullNameAm.isNotEmpty || benFullNameEn.isNotEmpty) {
+      return [benFullNameAm, benFullNameEn].where((e) => e.isNotEmpty).join(' / ');
+    }
+    return '$benFirstName $benFatherName $benGrandFatherName'.trim();
+  }
+
   double get shareValue => sharesCount * 1000.0;
   double get savingsInterest5Percent => savings * 0.05;
   double get loanCapacity3x => savings * 3.0;
@@ -90,13 +137,25 @@ class MemberModel {
         'firstName': firstName,
         'fatherName': fatherName,
         'grandFatherName': grandFatherName,
+        'fullNameAm': fullNameAm,
+        'fullNameEn': fullNameEn,
         'faydaFan': faydaFan,
         'phone': phone,
         'dob': dob,
+        'dobEth': dobEth,
+        'dobGreg': dobGreg,
         'age': age,
         'gender': gender,
+        'genderAm': genderAm,
+        'genderEn': genderEn,
         'nationality': nationality,
         'address': address,
+        'cityAm': cityAm,
+        'cityEn': cityEn,
+        'subCityAm': subCityAm,
+        'subCityEn': subCityEn,
+        'woredaAm': woredaAm,
+        'woredaEn': woredaEn,
         'occupation': occupation,
         'pin': pin,
         'isAdmin': isAdmin,
@@ -105,62 +164,87 @@ class MemberModel {
         'benFirstName': benFirstName,
         'benFatherName': benFatherName,
         'benGrandFatherName': benGrandFatherName,
+        'benFullNameAm': benFullNameAm,
+        'benFullNameEn': benFullNameEn,
         'benFaydaFan': benFaydaFan,
         'benDob': benDob,
+        'benDobEth': benDobEth,
+        'benDobGreg': benDobGreg,
         'benAge': benAge,
         'benGender': benGender,
+        'benGenderAm': benGenderAm,
+        'benGenderEn': benGenderEn,
         'benPhone': benPhone,
+        'benCityAm': benCityAm,
+        'benCityEn': benCityEn,
+        'benSubCityAm': benSubCityAm,
+        'benSubCityEn': benSubCityEn,
+        'benWoredaAm': benWoredaAm,
+        'benWoredaEn': benWoredaEn,
         'benRelationship': benRelationship,
         'savings': savings,
-        'regularSavings': regularSavings,
-        'voluntarySavings': voluntarySavings,
         'sharesCount': sharesCount,
         'loanTaken': loanTaken,
         'loanPaid': loanPaid,
         'dividend': dividend,
       };
 
-  factory MemberModel.fromJson(Map<String, dynamic> j) {
-    final double totalSav = (j['savings'] ?? 0).toDouble();
-    final double regSav = j.containsKey('regularSavings')
-        ? (j['regularSavings'] ?? 0).toDouble()
-        : totalSav;
-    final double volSav = (j['voluntarySavings'] ?? 0).toDouble();
-
-    return MemberModel(
-      id: j['id'] ?? '',
-      firstName: j['firstName'] ?? '',
-      fatherName: j['fatherName'] ?? '',
-      grandFatherName: j['grandFatherName'] ?? '',
-      faydaFan: j['faydaFan'] ?? '',
-      phone: j['phone'] ?? '',
-      dob: j['dob'] ?? '',
-      age: j['age'] ?? 25,
-      gender: j['gender'] ?? 'ወንድ',
-      nationality: j['nationality'] ?? 'ኢትዮጵያዊ (Ethiopian)',
-      address: j['address'] ?? '',
-      occupation: j['occupation'] ?? '',
-      pin: j['pin'] ?? '1234',
-      isAdmin: j['isAdmin'] ?? false,
-      isApproved: j['isApproved'] ?? true,
-      photoPath: j['photoPath'],
-      benFirstName: j['benFirstName'] ?? '',
-      benFatherName: j['benFatherName'] ?? '',
-      benGrandFatherName: j['benGrandFatherName'] ?? '',
-      benFaydaFan: j['benFaydaFan'] ?? '',
-      benDob: j['benDob'] ?? '',
-      benAge: j['benAge'] ?? 25,
-      benGender: j['benGender'] ?? 'ሴት',
-      benPhone: j['benPhone'] ?? '',
-      benRelationship: j['benRelationship'] ?? 'እህት',
-      regularSavings: regSav,
-      voluntarySavings: volSav,
-      sharesCount: j['sharesCount'] ?? 0,
-      loanTaken: (j['loanTaken'] ?? 0).toDouble(),
-      loanPaid: (j['loanPaid'] ?? 0).toDouble(),
-      dividend: (j['dividend'] ?? 0).toDouble(),
-    );
-  }
+  factory MemberModel.fromJson(Map<String, dynamic> j) => MemberModel(
+        id: j['id'] ?? '',
+        firstName: j['firstName'] ?? '',
+        fatherName: j['fatherName'] ?? '',
+        grandFatherName: j['grandFatherName'] ?? '',
+        fullNameAm: j['fullNameAm'] ?? '',
+        fullNameEn: j['fullNameEn'] ?? '',
+        faydaFan: j['faydaFan'] ?? '',
+        phone: j['phone'] ?? '',
+        dob: j['dob'] ?? '',
+        dobEth: j['dobEth'] ?? '',
+        dobGreg: j['dobGreg'] ?? '',
+        age: j['age'] ?? 25,
+        gender: j['gender'] ?? 'ወንድ',
+        genderAm: j['genderAm'] ?? '',
+        genderEn: j['genderEn'] ?? '',
+        nationality: j['nationality'] ?? 'ኢትዮጵያዊ (Ethiopian)',
+        address: j['address'] ?? '',
+        cityAm: j['cityAm'] ?? '',
+        cityEn: j['cityEn'] ?? '',
+        subCityAm: j['subCityAm'] ?? '',
+        subCityEn: j['subCityEn'] ?? '',
+        woredaAm: j['woredaAm'] ?? '',
+        woredaEn: j['woredaEn'] ?? '',
+        occupation: j['occupation'] ?? '',
+        pin: j['pin'] ?? '1234',
+        isAdmin: j['isAdmin'] ?? false,
+        isApproved: j['isApproved'] ?? true,
+        photoPath: j['photoPath'],
+        benFirstName: j['benFirstName'] ?? '',
+        benFatherName: j['benFatherName'] ?? '',
+        benGrandFatherName: j['benGrandFatherName'] ?? '',
+        benFullNameAm: j['benFullNameAm'] ?? '',
+        benFullNameEn: j['benFullNameEn'] ?? '',
+        benFaydaFan: j['benFaydaFan'] ?? '',
+        benDob: j['benDob'] ?? '',
+        benDobEth: j['benDobEth'] ?? '',
+        benDobGreg: j['benDobGreg'] ?? '',
+        benAge: j['benAge'] ?? 25,
+        benGender: j['benGender'] ?? 'ሴት',
+        benGenderAm: j['benGenderAm'] ?? '',
+        benGenderEn: j['benGenderEn'] ?? '',
+        benPhone: j['benPhone'] ?? '',
+        benCityAm: j['benCityAm'] ?? '',
+        benCityEn: j['benCityEn'] ?? '',
+        benSubCityAm: j['benSubCityAm'] ?? '',
+        benSubCityEn: j['benSubCityEn'] ?? '',
+        benWoredaAm: j['benWoredaAm'] ?? '',
+        benWoredaEn: j['benWoredaEn'] ?? '',
+        benRelationship: j['benRelationship'] ?? 'እህት',
+        savings: (j['savings'] ?? 0).toDouble(),
+        sharesCount: j['sharesCount'] ?? 0,
+        loanTaken: (j['loanTaken'] ?? 0).toDouble(),
+        loanPaid: (j['loanPaid'] ?? 0).toDouble(),
+        dividend: (j['dividend'] ?? 0).toDouble(),
+      );
 }
 
 class PaymentRequestModel {
@@ -173,7 +257,6 @@ class PaymentRequestModel {
   String date;
   String? receiptImagePath;
   bool isApproved;
-  String? rejectionReason;
 
   PaymentRequestModel({
     required this.id,
@@ -185,7 +268,6 @@ class PaymentRequestModel {
     required this.date,
     this.receiptImagePath,
     this.isApproved = false,
-    this.rejectionReason,
   });
 
   Map<String, dynamic> toJson() => {
@@ -198,7 +280,6 @@ class PaymentRequestModel {
         'date': date,
         'receiptImagePath': receiptImagePath,
         'isApproved': isApproved,
-        'rejectionReason': rejectionReason,
       };
 
   factory PaymentRequestModel.fromJson(Map<String, dynamic> j) => PaymentRequestModel(
@@ -211,7 +292,6 @@ class PaymentRequestModel {
         date: j['date'] ?? '',
         receiptImagePath: j['receiptImagePath'],
         isApproved: j['isApproved'] ?? false,
-        rejectionReason: j['rejectionReason'],
       );
 }
 
@@ -227,10 +307,8 @@ class LoanRequestModel {
   double totalReturn;
   String purpose;
   String guarantorId;
-  bool guarantorAccepted;
   String date;
   bool isApproved;
-  String? rejectionReason;
 
   LoanRequestModel({
     required this.id,
@@ -244,10 +322,8 @@ class LoanRequestModel {
     required this.totalReturn,
     required this.purpose,
     required this.guarantorId,
-    this.guarantorAccepted = false,
     required this.date,
     this.isApproved = false,
-    this.rejectionReason,
   });
 
   Map<String, dynamic> toJson() => {
@@ -262,136 +338,79 @@ class LoanRequestModel {
         'totalReturn': totalReturn,
         'purpose': purpose,
         'guarantorId': guarantorId,
-        'guarantorAccepted': guarantorAccepted,
         'date': date,
         'isApproved': isApproved,
-        'rejectionReason': rejectionReason,
       };
 
   factory LoanRequestModel.fromJson(Map<String, dynamic> j) => LoanRequestModel(
         id: j['id'] ?? '',
         memberId: j['memberId'] ?? '',
         memberName: j['memberName'] ?? '',
-        loanType: j['loanType'] ?? '',
-        amount: (j['amount'] ?? 0).toDouble(),
-        months: j['months'] ?? 12,
-        monthlyPayment: (j['monthlyPayment'] ?? 0).toDouble(),
-        totalInterest: (j['totalInterest'] ?? 0).toDouble(),
-        totalReturn: (j['totalReturn'] ?? 0).toDouble(),
-        purpose: j['purpose'] ?? '',
-        guarantorId: j['guarantorId'] ?? '',
-        guarantorAccepted: j['guarantorAccepted'] ?? false,
-        date: j['date'] ?? '',
-        isApproved: j['isApproved'] ?? false,
-        rejectionReason: j['rejectionReason'],
-      );
+loanType: j['loanType'] ?? '',
+amount: (j['amount'] ?? 0).toDouble(),
+months: j['months'] ?? 12,
+monthlyPayment: (j['monthlyPayment'] ?? 0).toDouble(),
+totalInterest: (j['totalInterest'] ?? 0).toDouble(),
+totalReturn: (j['totalReturn'] ?? 0).toDouble(),
+purpose: j['purpose'] ?? '',
+guarantorId: j['guarantorId'] ?? '',
+date: j['date'] ?? '',
+isApproved: j['isApproved'] ?? false,
+);
 }
-
 class ExpenseModel {
-  String id;
-  String reason;
-  double amount;
-  String spentBy;
-  String date;
-
-  ExpenseModel({
-    required this.id,
-    required this.reason,
-    required this.amount,
-    required this.spentBy,
-    required this.date,
-  });
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'reason': reason,
-        'amount': amount,
-        'spentBy': spentBy,
-        'date': date,
-      };
-
-  factory ExpenseModel.fromJson(Map<String, dynamic> j) => ExpenseModel(
-        id: j['id'] ?? '',
-        reason: j['reason'] ?? '',
-        amount: (j['amount'] ?? 0).toDouble(),
-        spentBy: j['spentBy'] ?? '',
-        date: j['date'] ?? '',
-      );
-}
-
-class PolicyDocModel {
-  String key;
-  String titleAm;
-  String titleEn;
-  String? filePath;
-  String? fileName;
-
-  PolicyDocModel({
-    required this.key,
-    required this.titleAm,
-    required this.titleEn,
-    this.filePath,
-    this.fileName,
-  });
-
-  Map<String, dynamic> toJson() => {
-        'key': key,
-        'titleAm': titleAm,
-        'titleEn': titleEn,
-        'filePath': filePath,
-        'fileName': fileName,
-      };
-
-  factory PolicyDocModel.fromJson(Map<String, dynamic> j) => PolicyDocModel(
-        key: j['key'] ?? '',
-        titleAm: j['titleAm'] ?? '',
-        titleEn: j['titleEn'] ?? '',
-        filePath: j['filePath'],
-        fileName: j['fileName'],
-      );
-}
-
-class LedgerTransactionModel {
-  String id;
-  String memberId;
-  String memberName;
-  String category; // 'regular_savings', 'voluntary_savings', 'share', 'loan_disbursement', 'loan_repayment', 'expense', 'dividend'
-  String description;
+String id;
+String reason;
 double amount;
-bool isCredit;
-String referenceNo;
+String spentBy;
 String date;
-LedgerTransactionModel({
+ExpenseModel({
 required this.id,
-required this.memberId,
-required this.memberName,
-required this.category,
-required this.description,
+required this.reason,
 required this.amount,
-required this.isCredit,
-required this.referenceNo,
+required this.spentBy,
 required this.date,
 });
 Map<String, dynamic> toJson() => {
 'id': id,
-'memberId': memberId,
-'memberName': memberName,
-'category': category,
-'description': description,
+'reason': reason,
 'amount': amount,
-'isCredit': isCredit,
-'referenceNo': referenceNo,
+'spentBy': spentBy,
 'date': date,
 };
-factory LedgerTransactionModel.fromJson(Map<String, dynamic> j) => LedgerTransactionModel(
+factory ExpenseModel.fromJson(Map<String, dynamic> j) => ExpenseModel(
 id: j['id'] ?? '',
-memberId: j['memberId'] ?? '',
-memberName: j['memberName'] ?? '',
-category: j['category'] ?? '',
-description: j['description'] ?? '',
+reason: j['reason'] ?? '',
 amount: (j['amount'] ?? 0).toDouble(),
-isCredit: j['isCredit'] ?? true,
-referenceNo: j['referenceNo'] ?? '',
+spentBy: j['spentBy'] ?? '',
 date: j['date'] ?? '',
+);
+}
+class PolicyDocModel {
+String key;
+String titleAm;
+String titleEn;
+String? filePath;
+String? fileName;
+PolicyDocModel({
+required this.key,
+required this.titleAm,
+required this.titleEn,
+this.filePath,
+this.fileName,
+});
+Map<String, dynamic> toJson() => {
+'key': key,
+'titleAm': titleAm,
+'titleEn': titleEn,
+'filePath': filePath,
+'fileName': fileName,
+};
+factory PolicyDocModel.fromJson(Map<String, dynamic> j) => PolicyDocModel(
+key: j['key'] ?? '',
+titleAm: j['titleAm'] ?? '',
+titleEn: j['titleEn'] ?? '',
+filePath: j['filePath'],
+fileName: j['fileName'],
 );
 }
